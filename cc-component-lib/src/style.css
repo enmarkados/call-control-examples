@@ -1,8 +1,57 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  /* Tema Oscuro Vozenter - Colores Mate */
+  --vozenter-cta-red: #FF4757;
+  --vozenter-cta-red-dark: #EE2E3E;
+  
+  /* Neuromorphic Dark - Colores Mate */
+  --neu-bg-dark: #1a1a1a;
+  --neu-bg-solid: #2a2a2a;
+  --neu-shadow-dark: rgba(0, 0, 0, 0.5);
+  --neu-shadow-light: rgba(255, 255, 255, 0.05);
+  --neu-text: #e0e0e0;
+  --neu-text-muted: #a0a0a0;
+  --neu-primary: var(--vozenter-cta-red);
+  --neu-primary-dark: var(--vozenter-cta-red-dark);
+  --neu-success: #10b981;
+  --neu-success-dark: #059669;
+  --neu-danger: var(--vozenter-cta-red);
+  --neu-danger-dark: var(--vozenter-cta-red-dark);
+}
+
 @layer components {
   .btn-dialer {
-    @apply flex flex-col justify-center items-center disabled:opacity-15 enabled:hover:bg-darklight; 
+    @apply flex flex-col justify-center items-center;
+    background: var(--neu-bg-solid);
+    border-radius: 12px;
+    box-shadow: 
+      3px 3px 6px var(--neu-shadow-dark),
+      -3px -3px 6px var(--neu-shadow-light);
+    transition: all 0.2s ease;
+    color: var(--neu-text);
+    font-weight: 600;
+    font-size: 20px;
+  }
+
+  .btn-dialer:not(:disabled):hover {
+    box-shadow: 
+      2px 2px 4px var(--neu-shadow-dark),
+      -2px -2px 4px var(--neu-shadow-light);
+    transform: translateY(-1px);
+  }
+
+  .btn-dialer:not(:disabled):active {
+    box-shadow: 
+      inset 3px 3px 6px var(--neu-shadow-dark),
+      inset -3px -3px 6px var(--neu-shadow-light);
+    transform: translateY(0);
+  }
+
+  .btn-dialer:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
   }
 }

@@ -4,8 +4,9 @@ import CustomIvr from './custom-ivr';
 import OutboundCampaign from './outbound-campaign';
 import { getStatusFunc } from '../shared';
 import { ConnectFormProps } from '../types';
-import { APP_TYPE_CUSTOM_IVR, APP_TYPE_DIALER, APP_TYPE_OUTBOUND_CAMPAIGN } from '../constants';
+import { APP_TYPE_CUSTOM_IVR, APP_TYPE_DIALER, APP_TYPE_OUTBOUND_CAMPAIGN, APP_TYPE_ALFA_AI } from '../constants';
 import DialerApp from './dialer';
+import AlfaAI from './alfa-ai';
 
 export default function PrivateRoute({ appType }: ConnectFormProps) {
   const { data } = useQuery({
@@ -21,6 +22,8 @@ export default function PrivateRoute({ appType }: ConnectFormProps) {
         return <OutboundCampaign appType={APP_TYPE_OUTBOUND_CAMPAIGN} />;
       case APP_TYPE_DIALER:
         return <DialerApp />;
+      case APP_TYPE_ALFA_AI:
+        return <AlfaAI />;
     }
   }
 

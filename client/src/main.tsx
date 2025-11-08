@@ -6,7 +6,7 @@ import { RouterProvider, createBrowserRouter } from 'react-router-dom';
 import Nav from './components/nav';
 import ConnectForm from './components/connect-form';
 import PrivateRoute from './components/private-route';
-import { APP_TYPE_CUSTOM_IVR, APP_TYPE_DIALER, APP_TYPE_OUTBOUND_CAMPAIGN } from './constants';
+import { APP_TYPE_CUSTOM_IVR, APP_TYPE_DIALER, APP_TYPE_OUTBOUND_CAMPAIGN, APP_TYPE_ALFA_AI } from './constants';
 import { ErrorBoundary } from './error-boundary';
 
 
@@ -42,6 +42,14 @@ const router = createBrowserRouter([
       {
         path: '/dialer/connect',
         element: <ConnectForm appType={APP_TYPE_DIALER} />
+      },
+      {
+        path: '/alfa-ai',
+        element: <PrivateRoute appType={APP_TYPE_ALFA_AI} />
+      },
+      {
+        path: '/alfa-ai/connect',
+        element: <ConnectForm appType={APP_TYPE_ALFA_AI} />
       }
     ]
   }

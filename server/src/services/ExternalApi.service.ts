@@ -55,6 +55,79 @@ export class ExternalApiService {
       } as AxiosRequestHeaders;
       return conf;
     });
+
+    // Interceptor de respuesta para capturar errores
+    this.fetch.interceptors.response.use(
+      (response) => response,
+      (error) => {
+        if (axios.isAxiosError(error)) {
+          const status = error.response?.status;
+          const statusText = error.response?.statusText;
+          const url = error.config?.url;
+          const method = error.config?.method?.toUpperCase();
+          const data = error.response?.data;
+
+          console.error(chalk.red('❌ API Error:'));
+          console.error(chalk.red(`   Status: ${status} ${statusText}`));
+          console.error(chalk.red(`   Method: ${method} ${url}`));
+          if (data) {
+            // Intentar hacer stringify de forma segura, evitando referencias circulares
+            try {
+              if (typeof data === 'object' && data !== null) {
+                const seen = new WeakSet();
+                const safeStringify = (obj: any, space?: number): string => {
+                  return JSON.stringify(obj, (key, value) => {
+                    if (typeof value === 'object' && value !== null) {
+                      if (seen.has(value)) {
+                        return '[Circular]';
+                      }
+                      seen.add(value);
+                    }
+                    // Excluir propiedades que pueden causar problemas
+                    if (key === 'socket' || key === '_httpMessage' || key === 'request' || key === 'response') {
+                      return '[Excluded]';
+                    }
+                    return value;
+                  }, space);
+                };
+                console.error(chalk.red(`   Response: ${safeStringify(data, 2)}`));
+              } else {
+                console.error(chalk.red(`   Response: ${String(data)}`));
+              }
+            } catch (stringifyError) {
+              // Si falla el stringify, mostrar solo el tipo
+              console.error(chalk.red(`   Response: [Error al serializar: ${String(stringifyError)}]`));
+            }
+          }
+          if (status === 401) {
+            console.error(chalk.yellow('⚠️  Error 401: Problema de autenticación'));
+            console.error(chalk.yellow('   Verifica:'));
+            console.error(chalk.yellow('   - App ID (Client ID)'));
+            console.error(chalk.yellow('   - App Secret'));
+            console.error(chalk.yellow('   - URL del PBX'));
+            // Limpiar token cacheado para forzar renovación
+            if (this.appType !== null) {
+              this.cacheService.clearCache(this.appType);
+              console.log(chalk.cyan('   Token cacheado limpiado, intentando renovar...'));
+            }
+          }
+          if (status === 403) {
+            console.error(chalk.yellow('⚠️  Error 403: Problema de autorización'));
+            console.error(chalk.yellow('   Verifica los permisos de la aplicación en 3CX'));
+          }
+          if (status === 424) {
+            console.error(chalk.yellow('⚠️  Error 424: Failed Dependency'));
+            console.error(chalk.yellow('   La operación requiere que otra operación se complete primero.'));
+            console.error(chalk.yellow('   Para streams de audio, verifica que la llamada esté completamente establecida.'));
+          }
+        } else {
+          // Para errores no-Axios, mostrar solo el mensaje
+          const errorMessage = error?.message || String(error);
+          console.error('❌', chalk.red(errorMessage));
+        }
+        return Promise.reject(error);
+      },
+    );
   }
 
   public async createWs() {
@@ -64,9 +137,25 @@ export class ExternalApiService {
     const port = url.port ? `:${url.port}` : '';
     const token = await this.receiveToken();
     const wssUrl = `wss://${url.hostname}${port}/callcontrol/ws`;
+    
+    console.log(chalk.cyan(`🔌 Conectando WebSocket a: ${wssUrl}`));
+    
     const wsClient = new WebSocket(wssUrl, {
       headers: { Authorization: token },
     });
+    
+    wsClient.on('error', (error) => {
+      console.error(chalk.red('❌ WebSocket Error:'));
+      console.error(chalk.red(`   ${error.message}`));
+      if (error.message.includes('401') || error.message.includes('Unauthorized')) {
+        console.error(chalk.yellow('⚠️  Error 401 en WebSocket: Token inválido o expirado'));
+        if (this.appType !== null) {
+          this.cacheService.clearCache(this.appType);
+          console.log(chalk.cyan('   Token cacheado limpiado'));
+        }
+      }
+    });
+    
     this.wsClient = wsClient;
     return wsClient;
   }
@@ -137,7 +226,48 @@ export class ExternalApiService {
         this.cacheService.setAppAccessToken(this.appType, resp.data.access_token);
         return this.cacheService.getAppAccessToken(this.appType)!;
       } catch (err) {
-        console.error('❌', chalk.red(err));
+        if (axios.isAxiosError(err)) {
+          const status = err.response?.status;
+          const statusText = err.response?.statusText;
+          const data = err.response?.data;
+          
+          console.error(chalk.red('❌ Error al obtener token de acceso:'));
+          console.error(chalk.red(`   Status: ${status} ${statusText}`));
+          console.error(chalk.red(`   URL: ${this.cacheService.getAppBaseUrl(this.appType)}/connect/token`));
+          if (data) {
+            // Intentar hacer stringify de forma segura
+            try {
+              if (typeof data === 'object' && data !== null) {
+                const seen = new WeakSet();
+                const safeStringify = (obj: any, space?: number): string => {
+                  return JSON.stringify(obj, (key, value) => {
+                    if (typeof value === 'object' && value !== null) {
+                      if (seen.has(value)) {
+                        return '[Circular]';
+                      }
+                      seen.add(value);
+                    }
+                    if (key === 'socket' || key === '_httpMessage' || key === 'request' || key === 'response') {
+                      return '[Excluded]';
+                    }
+                    return value;
+                  }, space);
+                };
+                console.error(chalk.red(`   Response: ${safeStringify(data, 2)}`));
+              } else {
+                console.error(chalk.red(`   Response: ${String(data)}`));
+              }
+            } catch (stringifyError) {
+              console.error(chalk.red(`   Response: [Error al serializar: ${String(stringifyError)}]`));
+            }
+          }
+          if (status === 401) {
+            console.error(chalk.yellow('⚠️  Error 401: Credenciales inválidas'));
+            console.error(chalk.yellow('   Verifica tu App ID y App Secret en 3CX'));
+          }
+        } else {
+          console.error('❌', chalk.red(err));
+        }
         throw new InternalServerError('Unable to receive access token');
       }
     }

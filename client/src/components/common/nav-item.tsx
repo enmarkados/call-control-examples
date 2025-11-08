@@ -23,13 +23,14 @@ export default function NavItem({ appType, label, description, children }: NavIt
     return (
       <>
         {connected === true ? (
-          <span className="relative flex h-4 w-4 ml-4">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-4 w-4 bg-green-500"></span>
+          <span className="relative flex items-center gap-2">
+            <span className="neu-status active"></span>
+            <span className="neu-badge" style={{ color: 'var(--neu-success)' }}>Connected</span>
           </span>
         ) : (
-          <span className="relative flex h-4 w-4 ml-4">
-            <span className="relative inline-flex rounded-full h-4 w-4 bg-red-500"></span>
+          <span className="relative flex items-center gap-2">
+            <span className="neu-status inactive"></span>
+            <span className="neu-badge" style={{ color: 'var(--neu-danger)' }}>Disconnected</span>
           </span>
         )}
       </>
@@ -37,26 +38,25 @@ export default function NavItem({ appType, label, description, children }: NavIt
   }
   return (
     <tr
-      className="border-b border-dashed last:border-b-0 cursor-pointer"
+      className="neu-table-row cursor-pointer mb-2"
       onClick={() => handleRowClick()}
     >
-      <td className="p-3 pl-0 text-start min-w-[175px]">
-        <div className="flex items-center">
-          <div className="relative inline-block shrink-0 rounded-2xl me-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full border border-blue-100 bg-blue-50">
+      <td className="p-4 text-start min-w-[175px]">
+        <div className="flex items-center gap-3">
+          <div className="relative inline-block shrink-0 rounded-xl neu-card p-2">
+            <div className="flex h-10 w-10 items-center justify-center">
               {children}
             </div>
           </div>
           <div className="flex flex-col justify-start">
-            <span className="mb-1 font-semibold transition-colors duration-200 ease-in-out text-secondary-inverse hover:text-primary">
-              {' '}
-              {label}{' '}
+            <span className="mb-0 font-medium text-sm transition-colors duration-200 ease-in-out" style={{ color: 'var(--neu-text)' }}>
+              {label}
             </span>
           </div>
         </div>
       </td>
-      <td className="p-3 pl-0 text-start font-semibold">{renderStatus(data?.connected)}</td>
-      <td className="p-3 pl-0 text-start font-semibold">{description}</td>
+      <td className="p-4 text-start font-medium text-sm">{renderStatus(data?.connected)}</td>
+      <td className="p-4 text-start font-normal text-sm" style={{ color: 'var(--neu-text-muted)' }}>{description}</td>
     </tr>
   );
 }

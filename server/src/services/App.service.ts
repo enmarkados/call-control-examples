@@ -8,6 +8,7 @@ import { CustomIVRAppService } from './CustomIVRAppExample/CustomIVRApp.service'
 import { OutboundCampaignService } from './OutboundCampaignExample/OutboundCampaignApp.service';
 import * as path from 'path';
 import { DialerAppService } from './DialerAppExample/DialerApp.service';
+import { AlfaAIService } from './AlfaAIServiceExample/AlfaAIService.service';
 import { BadRequest, InternalServerError } from '../Error';
 
 @injectable()
@@ -18,6 +19,7 @@ export class AppService {
     @inject(OutboundCampaignService)
     public outboundCampaignSvc: OutboundCampaignService,
     @inject(DialerAppService) public dialerAppSvc: DialerAppService,
+    @inject(AlfaAIService) public alfaAISvc: AlfaAIService,
   ) {}
   /**
    * entire method to connect specified application
@@ -31,6 +33,8 @@ export class AppService {
       await this.outboundCampaignSvc.connect(body, intId);
     } else if (intId === AppType.Dialer) {
       await this.dialerAppSvc.connect(body, intId);
+    } else if (intId === AppType.AlfaAI) {
+      await this.alfaAISvc.connect(body, intId);
     } else {
       throw new BadRequest('Unknown application type');
     }
@@ -46,6 +50,8 @@ export class AppService {
       await this.outboundCampaignSvc.disconnect();
     } else if (intId === AppType.Dialer) {
       await this.dialerAppSvc.disconnect();
+    } else if (intId === AppType.AlfaAI) {
+      await this.alfaAISvc.disconnect();
     } else {
       throw new BadRequest('Unknown application type');
     }
@@ -58,6 +64,8 @@ export class AppService {
       return this.outboundCampaignSvc.status();
     } else if (intId === AppType.Dialer) {
       return this.dialerAppSvc.status();
+    } else if (intId === AppType.AlfaAI) {
+      return this.alfaAISvc.status();
     } else {
       throw new BadRequest('Unknown application type');
     }
@@ -103,6 +111,35 @@ export class AppService {
     });
   }
 
+  /**
+   * Load config for ALFA AI
+   * @param req
+   * @returns
+   */
+  public async loadAlfaAIConfig(req: ExtendableContext['req']): Promise<void> {
+    return new Promise((res, rej) => {
+      const bb = busboy({ headers: req.headers });
+      const config: Record<string, unknown> = {};
+      bb.on('field', (name, val) => {
+        try {
+          config[name] = JSON.parse(val);
+        } catch {
+          config[name] = val;
+        }
+      });
+      bb.on('close', async () => {
+        try {
+          this.alfaAISvc.setup(config);
+          res();
+        } catch {
+          rej(new BadRequest('Configuration contains errors'));
+        }
+      });
+      bb.on('error', () => rej(new InternalServerError('Form upload failed')));
+      req.pipe(bb);
+    });
+  }
+
   setDialerActiveDevice({ activeDeviceId }: { activeDeviceId: string }) {
     return this.dialerAppSvc.setActiveDeviceId(activeDeviceId);
   }
@@ -138,6 +175,12 @@ export class AppService {
         body.action,
         body.destination,
       );
+    } else if (intId === AppType.AlfaAI) {
+      return this.alfaAISvc.controlParticipant(
+        body.participantId,
+        body.action,
+        body.destination,
+      );
     } else {
       throw new BadRequest('Unknown Application Type');
     }
@@ -155,6 +198,8 @@ export class AppService {
       this.customIvrSvc.startDialing(dialingSetup);
     } else if (intId === AppType.Dialer) {
       this.dialerAppSvc.makeCall(dialingSetup.sources);
+    } else if (intId === AppType.AlfaAI) {
+      this.alfaAISvc.startDialing(dialingSetup);
     } else {
       throw new BadRequest('Failed to start Dialing: Unknown Application Type');
     }

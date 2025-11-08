@@ -40,8 +40,9 @@ export class CacheService {
     getAppBaseUrl(appType: AppType) {
         const appSett = this.cache.get<ConnectAppRequest>(appType)
         if (!appSett?.pbxBase) {
+            const appTypeName = AppType[appType] || appType.toString();
             throw new BadRequest(
-                `BASE URL OF ${appType.toString()} is not defined`
+                `BASE URL OF ${appTypeName} (${appType}) is not defined. Asegúrate de conectar la aplicación primero.`
             )
         }
         return appSett.pbxBase
@@ -82,8 +83,9 @@ export class CacheService {
     getAppId(appType: AppType) {
         const appSett = this.cache.get<ConnectAppRequest>(appType)
         if (!appSett?.appId) {
+            const appTypeName = AppType[appType] || appType.toString();
             throw new BadRequest(
-                `APP_ID OF ${appType.toString()} is not defined`
+                `APP_ID OF ${appTypeName} (${appType}) is not defined. Asegúrate de conectar la aplicación primero.`
             )
         }
         return appSett.appId
@@ -96,8 +98,9 @@ export class CacheService {
     getAppSecret(appType: AppType) {
         const appSett = this.cache.get<ConnectAppRequest>(appType)
         if (!appSett?.appSecret) {
+            const appTypeName = AppType[appType] || appType.toString();
             throw new BadRequest(
-                `APP_SECRET OF ${appType.toString()} is not defined`
+                `APP_SECRET OF ${appTypeName} (${appType}) is not defined. Asegúrate de conectar la aplicación primero.`
             )
         }
         return appSett.appSecret

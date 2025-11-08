@@ -158,5 +158,24 @@ export default function initMainRouting() {
     }
   });
 
+  router.post('/api/setup/alfa-ai', async (ctx, next) => {
+    try {
+      await app.loadAlfaAIConfig(ctx.req);
+      ctx.res.statusCode = 202;
+      ctx.body = {
+        message: 'Accepted',
+      };
+      await next();
+    } catch (err) {
+      if (err instanceof AppError) {
+        ctx.status = err.errorCode;
+        ctx.body = err;
+      } else {
+        ctx.status = 500;
+        ctx.body = new InternalServerError('Unknown Server Error');
+      }
+    }
+  });
+
   return router;
 }

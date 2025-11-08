@@ -6,6 +6,8 @@ import { CustomIVRAppService } from './CustomIVRAppExample/CustomIVRApp.service'
 import { ExternalApiService } from './ExternalApi.service'
 import { OutboundCampaignService } from './OutboundCampaignExample/OutboundCampaignApp.service'
 import { DialerAppService } from './DialerAppExample/DialerApp.service'
+import { AlfaAIService } from './AlfaAIServiceExample/AlfaAIService.service'
+import { AlfaAIIntegrationService } from './AlfaAIIntegrationExample/AlfaAIIntegration.service'
 
 container.register(
     'AppService',
@@ -25,6 +27,16 @@ container.register(
 container.register(
     'DialerAppService',
     { useClass: DialerAppService },
+    { lifecycle: Lifecycle.Singleton }
+)
+container.register(
+    'AlfaAIService',
+    { useClass: AlfaAIService },
+    { lifecycle: Lifecycle.Singleton }
+)
+container.register(
+    'AlfaAIIntegrationService',
+    { useClass: AlfaAIIntegrationService },
     { lifecycle: Lifecycle.Singleton }
 )
 container.register(

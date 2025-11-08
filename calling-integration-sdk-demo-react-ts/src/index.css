@@ -1,3 +1,98 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  /* Paleta Vozenter */
+  --vozenter-orange: #FFDAB9;
+  --vozenter-blue: #ADD8E6;
+  --vozenter-cta-red: #FF4757;
+  --vozenter-cta-red-dark: #EE2E3E;
+  --neu-bg-solid: #F5F0E8;
+  --neu-shadow-dark: rgba(163, 177, 198, 0.4);
+  --neu-shadow-light: rgba(255, 255, 255, 0.8);
+  --neu-text: #2d3748;
+  --neu-primary: var(--vozenter-cta-red);
+  --neu-primary-dark: var(--vozenter-cta-red-dark);
+  --neu-success: #10b981;
+  --neu-danger: var(--vozenter-cta-red);
+  --gradient-start: #FFDAB9;
+  --gradient-end: #ADD8E6;
+}
+
+body {
+  background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+  min-height: 100vh;
+  animation: gradientShift 15s ease infinite;
+  background-size: 200% 200%;
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@layer components {
+  .neu-card {
+    background: var(--neu-bg-solid);
+    border-radius: 20px;
+    box-shadow: 
+      9px 9px 16px var(--neu-shadow-dark),
+      -9px -9px 16px var(--neu-shadow-light);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: cardFloat 6s ease-in-out infinite;
+  }
+
+  .neu-card:hover {
+    box-shadow: 
+      12px 12px 24px var(--neu-shadow-dark),
+      -12px -12px 24px var(--neu-shadow-light);
+    transform: translateY(-4px);
+  }
+
+  @keyframes cardFloat {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-2px);
+    }
+  }
+
+  .neu-button {
+    background: linear-gradient(145deg, var(--vozenter-cta-red), var(--vozenter-cta-red-dark));
+    border: none;
+    border-radius: 15px;
+    padding: 12px 24px;
+    color: white;
+    font-weight: 600;
+    box-shadow: 
+      6px 6px 12px rgba(255, 71, 87, 0.4),
+      -6px -6px 12px rgba(255, 107, 122, 0.3),
+      0 0 20px rgba(255, 71, 87, 0.2);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+  }
+
+  .neu-button:hover {
+    box-shadow: 
+      4px 4px 8px rgba(255, 71, 87, 0.5),
+      -4px -4px 8px rgba(255, 107, 122, 0.4),
+      0 0 30px rgba(255, 71, 87, 0.3);
+    transform: translateY(-3px) scale(1.02);
+  }
+
+  .neu-button:active {
+    box-shadow: 
+      inset 4px 4px 8px rgba(238, 46, 62, 0.6),
+      inset -4px -4px 8px rgba(255, 107, 122, 0.4);
+    transform: translateY(0) scale(0.98);
+  }
+}

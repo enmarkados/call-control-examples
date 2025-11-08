@@ -19,16 +19,17 @@ export const TransferComponent: React.FC<TransferComponentProps> = ({
   label,
 }) => {
   return (
-    <div className="flex gap-2 items-center justify-center text-sm py-5">
-      <label htmlFor="tranferField" className="text-sm">
+    <div className="flex gap-2 items-center justify-center text-sm py-5" style={{ color: 'var(--neu-text)' }}>
+      <label htmlFor="tranferField" className="text-sm font-semibold">
         {label}
       </label>
       <input
         id="transferField"
         ref={inputRef}
-        className="focus:outline-none text-center h-[34px] bg-transparent border-b border-darklight"
+        className="neu-input text-center h-[34px] w-32"
         value={transferNumber}
         onChange={(e) => setTransferNumber(e.target.value)}
+        style={{ color: 'var(--neu-text)' }}
       ></input>
       <BackSpaceBtn
         onClickBS={() =>
@@ -39,7 +40,7 @@ export const TransferComponent: React.FC<TransferComponentProps> = ({
       />
       <button
         disabled={transferNumber.length < 1 || performingTransfer}
-        className="bg-green-500 p-2 rounded-md disabled:bg-gray-400"
+        className="neu-button-success p-2 rounded-md disabled:opacity-50 disabled:cursor-not-allowed"
         onClick={() => onTransfer()}
       >
         {performingTransfer ? <Spinner /> : "Proceed"}

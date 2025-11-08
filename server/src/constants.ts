@@ -5,6 +5,7 @@ export enum AppType {
   Campaign,
   Dialer,
   AiIntegration,
+  AlfaAI,
 }
 
 export const PARTICIPANT_STATUS_CONNECTED = 'Connected';

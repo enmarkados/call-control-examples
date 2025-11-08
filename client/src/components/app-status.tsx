@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { controlParticipantRequest, getEnumeredType, getStatusFunc } from '../shared';
 import { CallParticipant, ConnectFormProps, TFailedCall } from '../types';
 import { useNavigate } from 'react-router-dom';
-import { APP_TYPE_CUSTOM_IVR, PARTICIPANT_CONTROL_DROP } from '../constants';
+import { APP_TYPE_CUSTOM_IVR, APP_TYPE_ALFA_AI, PARTICIPANT_CONTROL_DROP } from '../constants';
 import { ErrorPortal } from '../error-portal';
 import { useState } from 'react';
 
@@ -106,61 +106,52 @@ export default function AppStatus({ appType }: ConnectFormProps) {
   }
 
   return (
-    <div className="w-full whitespace-normal break-words rounded-lg border border-blue-gray-50 bg-white p-4 font-sans text-sm font-normal text-blue-gray-500 shadow-lg shadow-blue-gray-500/10 focus:outline-none">
+    <div className="w-full whitespace-normal break-words rounded-lg neu-card p-6 font-sans text-sm font-normal focus:outline-none" style={{ color: 'var(--neu-text)' }}>
       {data?.wsConnected === false && (
         <ErrorPortal message="Experiencing problems with Websocket Connection, trying to reconnect..." />
       )}
-      {appType === APP_TYPE_CUSTOM_IVR && (
+      {(appType === APP_TYPE_CUSTOM_IVR || appType === APP_TYPE_ALFA_AI) && (
         <div className="pb-8">
-          <span className="block font-sans text-base font-medium leading-relaxed tracking-normal text-blue-gray-900 antialiased transition-colors hover:text-pink-500">
+          <span className="block text-base font-medium mb-3" style={{ color: 'var(--neu-text)' }}>
             Application Config
           </span>
-          <span className="block font-sans text-sm font-normal leading-normal text-gray-700 antialiased">
+          <span className="block text-sm font-normal leading-normal mb-2" style={{ color: 'var(--neu-text)' }}>
             AI Mode: {data?.aiModeOn ? 'enabled' : 'disabled'}
           </span>
-          <span className="block font-sans text-sm font-normal leading-normal text-gray-700 antialiased">
-            Wav Source: {data?.wavSource ?? 'Empty'}
-          </span>
-          <span className="block font-sans text-sm font-normal leading-normal text-gray-700 antialiased">
-            DTMFS:{' '}
-            {data?.keymap?.map((el, idx) => (
-              <span key={idx}>
-                <span className="font-bold">{idx}:</span>
-                {el || ' - '}
-                {'; '}
-              </span>
-            )) ?? 'Empty'}
+          {appType === APP_TYPE_CUSTOM_IVR && (
+            <span className="block text-sm font-normal leading-normal mb-2" style={{ color: 'var(--neu-text)' }}>
+              Wav Source: {data?.wavSource ?? 'Empty'}
+            </span>
+          )}
+          <span className="block text-sm font-normal leading-normal mb-2" style={{ color: 'var(--neu-text)' }}>
+            AI Stream Mode: {data?.aiStreamMode === 1 ? 'AI Chat' : data?.aiStreamMode === 0 ? 'Echo' : 'N/A'}
           </span>
         </div>
       )}
       <div className="mb-2 flex items-center gap-3">
-        <span className="block font-sans text-base font-medium leading-relaxed tracking-normal text-blue-gray-900 antialiased transition-colors hover:text-pink-500">
+        <span className="block text-base font-medium" style={{ color: 'var(--neu-text)' }}>
           Application Status
         </span>
         {data?.connected === true ? (
-          <div className="center relative inline-block select-none whitespace-nowrap rounded-full bg-green-500 py-1 px-2 align-baseline font-sans text-xs font-medium capitalize leading-none tracking-wide text-white">
-            <div className="mt-px">Connected</div>
-          </div>
+          <span className="neu-badge" style={{ color: 'var(--neu-success)' }}>Connected</span>
         ) : (
-          <div className="center relative inline-block select-none whitespace-nowrap rounded-full bg-red-500 py-1 px-2 align-baseline font-sans text-xs font-medium capitalize leading-none tracking-wide text-white">
-            <div className="mt-px">Disconnected</div>
-          </div>
+          <span className="neu-badge" style={{ color: 'var(--neu-danger)' }}>Disconnected</span>
         )}
       </div>
       <div>
-        <span className="block font-sans text-sm font-normal leading-normal text-gray-700 antialiased">
+        <span className="block text-sm font-normal leading-normal mb-2" style={{ color: 'var(--neu-text)' }}>
           Application DN: {data?.sorceDn}
         </span>
-        <span className="block font-sans text-sm font-normal leading-normal text-gray-700 antialiased">
+        <span className="block text-sm font-normal leading-normal mb-2" style={{ color: 'var(--neu-text)' }}>
           Current Call Queue: {data?.callQueue?.join(',') ?? 'Empty'}
         </span>
-        <span className="flex gap-1 font-sans text-sm font-normal leading-normal text-gray-700 antialiased">
+        <span className="flex gap-1 text-sm font-normal leading-normal mb-2" style={{ color: 'var(--neu-text)' }}>
           Failed Calls:{' '}
           {data?.failedCalls?.map((fcall, idx) => {
             return <TooltipNumber {...fcall} key={idx} />;
           }) ?? 'Empty'}
         </span>
-        <div className="flex gap-1 items-center font-sans text-sm font-normal leading-normal text-gray-700 antialiased">
+        <div className="flex gap-1 items-center text-sm font-normal leading-normal mb-2" style={{ color: 'var(--neu-text)' }}>
           Current Calls:{' '}
         </div>
         <div className="flex flex-col">
@@ -169,7 +160,7 @@ export default function AppStatus({ appType }: ConnectFormProps) {
       </div>
       <button
         disabled={!data?.connected}
-        className="mt-10 rounded w-[150px] h-[36px] bg-red-500 hover:bg-red-700 text-white cursor-pointer disabled:bg-gray-200 transform active:scale-95 transition-transform"
+        className="mt-10 neu-button-danger w-[150px] h-[36px] text-white cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
         type="button"
         onClick={() => onDisconnect()}
       >

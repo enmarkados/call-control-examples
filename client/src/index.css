@@ -2,12 +2,35 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  /* Tema Oscuro Vozenter - Colores Mate */
+  --vozenter-cta-red: #FF4757;
+  --vozenter-cta-red-dark: #EE2E3E;
+  
+  /* Neuromorphic Dark - Colores Mate */
+  --neu-bg-dark: #1a1a1a;
+  --neu-bg-solid: #2a2a2a;
+  --neu-shadow-dark: rgba(0, 0, 0, 0.5);
+  --neu-shadow-light: rgba(255, 255, 255, 0.05);
+  --neu-text: #e0e0e0;
+  --neu-text-muted: #a0a0a0;
+  --neu-primary: var(--vozenter-cta-red);
+  --neu-primary-dark: var(--vozenter-cta-red-dark);
+  --neu-success: #10b981;
+  --neu-success-dark: #059669;
+  --neu-danger: var(--vozenter-cta-red);
+  --neu-danger-dark: var(--vozenter-cta-red-dark);
+}
+
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu',
     'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background: var(--neu-bg-dark);
+  min-height: 100vh;
+  color: var(--neu-text);
 }
 
 code {
@@ -15,11 +38,262 @@ code {
 }
 
 @layer components {
-  .btn-dialer {
-    @apply flex flex-col justify-center items-center disabled:opacity-15 enabled:hover:bg-darklight;
+  /* Neuromorphic Base Card Dark - Textura Mate */
+  .neu-card {
+    background: var(--neu-bg-solid);
+    border-radius: 16px;
+    box-shadow: 
+      inset 2px 2px 4px var(--neu-shadow-light),
+      inset -2px -2px 4px var(--neu-shadow-dark),
+      4px 4px 8px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
-  .btn-animated-click {
-    @apply active:shadow-inner shadow-green-300;
+  .neu-card:hover {
+    box-shadow: 
+      inset 1px 1px 2px var(--neu-shadow-light),
+      inset -1px -1px 2px var(--neu-shadow-dark),
+      6px 6px 12px rgba(0, 0, 0, 0.4);
+    transform: translateY(-2px);
+  }
+
+  /* Neuromorphic Pressed/Inset - Sensación de hundir */
+  .neu-inset {
+    background: var(--neu-bg-solid);
+    border-radius: 16px;
+    box-shadow: 
+      inset 4px 4px 8px var(--neu-shadow-dark),
+      inset -4px -4px 8px var(--neu-shadow-light);
+  }
+
+  /* Neuromorphic Input Dark - Textura Mate */
+  .neu-input {
+    background: var(--neu-bg-solid);
+    border: none;
+    border-radius: 12px;
+    padding: 12px 16px;
+    box-shadow: 
+      inset 3px 3px 6px var(--neu-shadow-dark),
+      inset -3px -3px 6px var(--neu-shadow-light);
+    transition: all 0.2s ease;
+    color: var(--neu-text);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .neu-input:focus {
+    outline: none;
+    box-shadow: 
+      inset 4px 4px 8px var(--neu-shadow-dark),
+      inset -4px -4px 8px var(--neu-shadow-light);
+  }
+
+  .neu-input::placeholder {
+    color: #a0aec0;
+  }
+
+  /* Neuromorphic Button Primary - CTA Rojo Vozenter */
+  .neu-button {
+    background: linear-gradient(145deg, var(--vozenter-cta-red), var(--vozenter-cta-red-dark));
+    border: none;
+    border-radius: 15px;
+    padding: 12px 24px;
+    color: white;
+    font-weight: 600;
+    box-shadow: 
+      6px 6px 12px rgba(255, 71, 87, 0.4),
+      -6px -6px 12px rgba(255, 107, 122, 0.3),
+      0 0 20px rgba(255, 71, 87, 0.2);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .neu-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s;
+  }
+
+  .neu-button:hover::before {
+    left: 100%;
+  }
+
+  .neu-button:hover {
+    box-shadow: 
+      4px 4px 8px rgba(255, 71, 87, 0.5),
+      -4px -4px 8px rgba(255, 107, 122, 0.4),
+      0 0 30px rgba(255, 71, 87, 0.3);
+    transform: translateY(-3px) scale(1.02);
+    animation: pulseGlow 2s ease-in-out infinite;
+  }
+
+  .neu-button:active {
+    box-shadow: 
+      inset 4px 4px 8px rgba(238, 46, 62, 0.6),
+      inset -4px -4px 8px rgba(255, 107, 122, 0.4);
+    transform: translateY(0) scale(0.98);
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% {
+      box-shadow: 
+        4px 4px 8px rgba(255, 71, 87, 0.5),
+        -4px -4px 8px rgba(255, 107, 122, 0.4),
+        0 0 30px rgba(255, 71, 87, 0.3);
+    }
+    50% {
+      box-shadow: 
+        4px 4px 8px rgba(255, 71, 87, 0.6),
+        -4px -4px 8px rgba(255, 107, 122, 0.5),
+        0 0 40px rgba(255, 71, 87, 0.4);
+    }
+  }
+
+  .neu-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  /* Neuromorphic Button Success */
+  .neu-button-success {
+    background: linear-gradient(145deg, var(--neu-success), var(--neu-success-dark));
+    box-shadow: 
+      6px 6px 12px rgba(16, 185, 129, 0.3),
+      -6px -6px 12px rgba(5, 150, 105, 0.2);
+  }
+
+  .neu-button-success:hover {
+    box-shadow: 
+      4px 4px 8px rgba(16, 185, 129, 0.4),
+      -4px -4px 8px rgba(5, 150, 105, 0.3);
+  }
+
+  .neu-button-success:active {
+    box-shadow: 
+      inset 4px 4px 8px rgba(5, 150, 105, 0.5),
+      inset -4px -4px 8px rgba(16, 185, 129, 0.3);
+  }
+
+  /* Neuromorphic Button Danger - Rojo Mate */
+  .neu-button-danger {
+    background: var(--vozenter-cta-red);
+    border: none;
+    border-radius: 12px;
+    padding: 12px 24px;
+    color: white;
+    font-weight: 600;
+    font-size: 15px;
+    box-shadow: 
+      4px 4px 8px rgba(0, 0, 0, 0.4),
+      inset 1px 1px 2px rgba(255, 255, 255, 0.1);
+    transition: all 0.2s ease;
+  }
+
+  .neu-button-danger:hover {
+    box-shadow: 
+      2px 2px 4px rgba(0, 0, 0, 0.5),
+      inset 1px 1px 2px rgba(255, 255, 255, 0.15);
+    transform: translateY(-1px);
+    background: var(--vozenter-cta-red-dark);
+  }
+
+  .neu-button-danger:active {
+    box-shadow: 
+      inset 3px 3px 6px rgba(0, 0, 0, 0.5),
+      inset -1px -1px 2px rgba(255, 255, 255, 0.05);
+    transform: translateY(0);
+  }
+
+  /* Dialer Button Dark - Textura Mate */
+  .btn-dialer {
+    @apply flex flex-col justify-center items-center;
+    background: var(--neu-bg-solid);
+    border-radius: 12px;
+    box-shadow: 
+      3px 3px 6px var(--neu-shadow-dark),
+      -3px -3px 6px var(--neu-shadow-light);
+    transition: all 0.2s ease;
+    color: var(--neu-text);
+    font-weight: 600;
+    font-size: 20px;
+  }
+
+  .btn-dialer:not(:disabled):hover {
+    box-shadow: 
+      2px 2px 4px var(--neu-shadow-dark),
+      -2px -2px 4px var(--neu-shadow-light);
+    transform: translateY(-1px);
+  }
+
+  .btn-dialer:not(:disabled):active {
+    box-shadow: 
+      inset 3px 3px 6px var(--neu-shadow-dark),
+      inset -3px -3px 6px var(--neu-shadow-light);
+    transform: translateY(0);
+  }
+
+  .btn-dialer:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  /* Neuromorphic Table Row Dark */
+  .neu-table-row {
+    background: var(--neu-bg-solid);
+    border-radius: 12px;
+    transition: all 0.2s ease;
+  }
+
+  .neu-table-row:hover {
+    box-shadow: 
+      inset 1px 1px 2px var(--neu-shadow-light),
+      inset -1px -1px 2px var(--neu-shadow-dark);
+    transform: translateY(-1px);
+  }
+
+  /* Neuromorphic Badge Dark */
+  .neu-badge {
+    background: var(--neu-bg-solid);
+    border-radius: 12px;
+    padding: 6px 12px;
+    box-shadow: 
+      inset 2px 2px 4px var(--neu-shadow-dark),
+      inset -2px -2px 4px var(--neu-shadow-light);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--neu-text);
+  }
+
+  /* Neuromorphic Status Indicator Dark */
+  .neu-status {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    box-shadow: 
+      inset 1px 1px 2px var(--neu-shadow-dark),
+      inset -1px -1px 2px var(--neu-shadow-light);
+    transition: all 0.2s ease;
+  }
+
+  .neu-status.active {
+    background: var(--neu-success);
+    box-shadow: 
+      inset 1px 1px 2px rgba(0, 0, 0, 0.3),
+      0 0 8px rgba(16, 185, 129, 0.3);
+  }
+
+  .neu-status.inactive {
+    background: var(--vozenter-cta-red);
+    box-shadow: 
+      inset 1px 1px 2px rgba(0, 0, 0, 0.3),
+      0 0 8px rgba(255, 71, 87, 0.3);
   }
 }

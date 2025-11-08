@@ -43,12 +43,12 @@ export const Select: React.FC<SelectProps> = ({
   return (
     <div
       ref={selectRef}
-      className="w-full relative inline-block text-left bg-darklight"
+      className="w-full relative inline-block text-left"
     >
       <div className="group">
         <button
           type="button"
-          className="inline-flex items-center justify-between w-full px-4 py-2 text-sm font-medium text-white"
+          className="neu-button inline-flex items-center justify-between w-full px-4 py-2 text-sm font-medium"
           onClick={() => setIsOpen(!isOpen)}
         >
           <span>{selectedItem?.user_agent || title}</span>
@@ -62,12 +62,12 @@ export const Select: React.FC<SelectProps> = ({
           </svg>
         </button>
         {isOpen && (
-          <ul className="absolute w-full left-0 origin-top-left bg-darklight text-white divide-y divide-gray-100 shadow-lg">
+          <ul className="absolute w-full left-0 origin-top-left neu-card mt-2 z-50 divide-y divide-opacity-20" style={{ color: 'var(--neu-text)' }}>
             {data?.map((item) => (
               <li
                 key={item.device_id}
                 onClick={() => handleChange(item)}
-                className="block px-4 py-2 text-sm text-white-600 cursor-pointer border-none hover:bg-bghover"
+                className="block px-4 py-2 text-sm cursor-pointer hover:neu-inset transition-all rounded"
               >
                 {item.user_agent}
               </li>

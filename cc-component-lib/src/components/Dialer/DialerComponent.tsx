@@ -390,9 +390,10 @@ export const Dialer: React.FC<DialerProps> = ({
           <div className="flex justify-center items-end">
             <input
               ref={inputRef}
-              className="bg-transparent focus:outline-none text-center"
+              className="neu-input w-full text-center"
               value={dialedNumber}
               onChange={(e) => setDialed(e.target.value)}
+              style={{ color: 'var(--neu-text)' }}
             ></input>
           </div>
         );
@@ -443,7 +444,7 @@ export const Dialer: React.FC<DialerProps> = ({
   };
 
   return (
-    <div className="w-[400px] h-[600px] bg-darkBg flex flex-col">
+    <div className="w-[400px] h-[600px] neu-card flex flex-col p-4 gap-2" style={{ background: 'var(--neu-bg-solid)' }}>
       <div>
         {devices && (
           <Select
@@ -454,7 +455,8 @@ export const Dialer: React.FC<DialerProps> = ({
         )}
       </div>
       <div
-        className="h-2/5 text-white font-bold text-xl grid grid-rows-2"
+        className="h-2/5 neu-inset p-4 font-bold text-xl grid grid-rows-2 rounded-2xl"
+        style={{ color: 'var(--neu-text)' }}
         onClick={() => inputRef.current?.focus()}
       >
         {renderStateNumber()}
@@ -483,7 +485,7 @@ export const Dialer: React.FC<DialerProps> = ({
         )}
       </div>
       {dialerState === DialerState.Idle ? (
-        <div className="h-3/5 border-t-2 border-b-2 border-darklight grid grid-cols-3 text-white text-center font-bold text-lg">
+        <div className="h-3/5 grid grid-cols-3 gap-2 text-center font-bold text-lg" style={{ color: 'var(--neu-text)' }}>
           {renderButtons()}
         </div>
       ) : (
@@ -493,7 +495,7 @@ export const Dialer: React.FC<DialerProps> = ({
           initializing={!callState}
         />
       )}
-      <div className="h-1/6 flex flex-row">
+      <div className="h-1/6 flex flex-row gap-2">
         {(dialerState === DialerState.Idle ||
           dialerState === DialerState.Ringing) && (
           <div className="flex justify-center items-center w-full">
@@ -507,7 +509,7 @@ export const Dialer: React.FC<DialerProps> = ({
                   : false)
               }
               onClick={() => handleCallAnswer()}
-              className="flex justify-center items-center w-full h-full bg-green-500 hover:bg-green-700 disabled:bg-gray-400"
+              className="neu-button-success flex justify-center items-center w-full h-full rounded-xl"
             >
               <svg
                 fill="white"
@@ -530,7 +532,7 @@ export const Dialer: React.FC<DialerProps> = ({
                 !isForceDropEnabled
               }
               onClick={() => handleOnDrop()}
-              className="flex justify-center items-center w-full h-full bg-red-500 hover:bg-red-700 disabled:bg-gray-400"
+              className="neu-button-danger flex justify-center items-center w-full h-full rounded-xl"
             >
               <svg
                 fill="white"

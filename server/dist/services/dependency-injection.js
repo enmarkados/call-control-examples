@@ -1,0 +1,21 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+require("reflect-metadata");
+const tsyringe_1 = require("tsyringe");
+const App_service_1 = require("./App.service");
+const Cache_service_1 = require("./Cache.service");
+const CustomIVRApp_service_1 = require("./CustomIVRAppExample/CustomIVRApp.service");
+const ExternalApi_service_1 = require("./ExternalApi.service");
+const OutboundCampaignApp_service_1 = require("./OutboundCampaignExample/OutboundCampaignApp.service");
+const DialerApp_service_1 = require("./DialerAppExample/DialerApp.service");
+const AlfaAIService_service_1 = require("./AlfaAIServiceExample/AlfaAIService.service");
+const AlfaAIIntegration_service_1 = require("./AlfaAIIntegrationExample/AlfaAIIntegration.service");
+tsyringe_1.container.register('AppService', { useClass: App_service_1.AppService }, { lifecycle: tsyringe_1.Lifecycle.Singleton });
+tsyringe_1.container.register('CustomIVRService', { useClass: CustomIVRApp_service_1.CustomIVRAppService }, { lifecycle: tsyringe_1.Lifecycle.Singleton });
+tsyringe_1.container.register('OutboundCampaignService', { useClass: OutboundCampaignApp_service_1.OutboundCampaignService }, { lifecycle: tsyringe_1.Lifecycle.Singleton });
+tsyringe_1.container.register('DialerAppService', { useClass: DialerApp_service_1.DialerAppService }, { lifecycle: tsyringe_1.Lifecycle.Singleton });
+tsyringe_1.container.register('AlfaAIService', { useClass: AlfaAIService_service_1.AlfaAIService }, { lifecycle: tsyringe_1.Lifecycle.Singleton });
+tsyringe_1.container.register('AlfaAIIntegrationService', { useClass: AlfaAIIntegration_service_1.AlfaAIIntegrationService }, { lifecycle: tsyringe_1.Lifecycle.Singleton });
+tsyringe_1.container.register('CacheService', { useClass: Cache_service_1.CacheService }, { lifecycle: tsyringe_1.Lifecycle.Singleton });
+tsyringe_1.container.register('ExternalApiService', { useClass: ExternalApi_service_1.ExternalApiService }, { lifecycle: tsyringe_1.Lifecycle.Transient });
+//# sourceMappingURL=dependency-injection.js.map

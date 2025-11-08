@@ -1,6 +1,7 @@
 export const APP_TYPE_OUTBOUND_CAMPAIGN = 'campaign';
 export const APP_TYPE_CUSTOM_IVR = 'ivr';
 export const APP_TYPE_DIALER = 'dialer';
+export const APP_TYPE_ALFA_AI = 'alfa-ai';
 
 export const PARTICIPANT_CONTROL_DROP = 'drop';
 export const PARTICIPANT_CONTROL_ANSWER = 'answer';

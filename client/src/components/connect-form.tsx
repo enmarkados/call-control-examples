@@ -76,48 +76,55 @@ export default function ConnectForm({ appType }: ConnectFormProps) {
         <Navigate replace to={`/${appType}`} />
       ) : (
         <div className="flex flex-col gap-3 items-center">
-          <div className="max-w-lg w-3/4">
+          <div className="max-w-lg w-3/4 neu-card p-8">
             {serverError && <ErrorPortal message={serverError} />}
-            <h1 className="font-bold text-lg mb-5">{renderFormTitle()}</h1>
-            <form className="flex flex-col w-full" onSubmit={handleSubmit(onSubmit)}>
-              <label htmlFor="pbxBase">PBX Base URL</label>
-              <input
-                className="w-full h-[36px] rounded p-1 text-gray-500 font-medium text-sm bg-gray-100 shadow appearance-none"
-                placeholder="https://pbx.3cx.com"
-                id="pbxBase"
-                {...register('pbxBase', { required: 'Required' })}
-              />
-              {errors.pbxBase && <p className="text-red-500 text-sm">{errors.pbxBase.message}</p>}
-              <label htmlFor="appId" className="mt-2">
-                APP ID
-              </label>
-              <input
-                className="w-full h-[36px] rounded p-1 text-gray-500 font-medium text-sm bg-gray-100 shadow appearance-none"
-                id="appId"
-                placeholder="APP2JAdaOIWKdasG23KAL"
-                {...register('appId', { required: 'Required' })}
-              />
-              <p id="helper-text-explanation" className="text-sm text-gray-500 dark:text-gray-400">
-                Client ID of Service Principal
-              </p>
-              {errors.appId && <p className="text-red-500 text-sm">{errors.appId.message}</p>}
-              <label htmlFor="appSecret" className="mt-2">
-                APP Secret
-              </label>
-              <input
-                className="w-full h-[36px] mb-2 rounded p-1 text-gray-500 font-medium text-sm bg-gray-100 shadow appearance-none"
-                placeholder="APPSEC3123klJKSADjasdk"
-                id="appSecret"
-                {...register('appSecret', { required: 'Required' })}></input>
-              <div className="flex flex-col mb-4">
-                <span
-                  id="helper-text-explanation"
-                  className="text-sm text-gray-500 dark:text-gray-400">
-                  API Key you received after configuring Service Principal
-                </span>
-                {errors.appSecret && (
-                  <span className="text-red-500 text-sm">{errors.appSecret.message}</span>
-                )}
+            <h1 className="font-semibold text-xl mb-6" style={{ color: 'var(--neu-text)' }}>{renderFormTitle()}</h1>
+            <form className="flex flex-col w-full gap-4" onSubmit={handleSubmit(onSubmit)}>
+              <div className="flex flex-col gap-2">
+                <label htmlFor="pbxBase" className="font-medium text-sm mb-2 block" style={{ color: 'var(--neu-text)' }}>PBX Base URL</label>
+                <input
+                  className="neu-input w-full"
+                  placeholder="https://pbx.3cx.com"
+                  id="pbxBase"
+                  {...register('pbxBase', { required: 'Required' })}
+                />
+                {errors.pbxBase && <p className="text-red-500 text-sm">{errors.pbxBase.message}</p>}
+              </div>
+              <div className="flex flex-col gap-2">
+                <label htmlFor="appId" className="font-medium text-sm mb-2 block" style={{ color: 'var(--neu-text)' }}>
+                  APP ID
+                </label>
+                <input
+                  className="neu-input w-full"
+                  id="appId"
+                  placeholder="APP2JAdaOIWKdasG23KAL"
+                  {...register('appId', { required: 'Required' })}
+                />
+                <p id="helper-text-explanation" className="text-xs mt-1" style={{ color: 'var(--neu-text-muted)' }}>
+                  Client ID of Service Principal
+                </p>
+                {errors.appId && <p className="text-red-500 text-sm">{errors.appId.message}</p>}
+              </div>
+              <div className="flex flex-col gap-2">
+                <label htmlFor="appSecret" className="font-medium text-sm mb-2 block" style={{ color: 'var(--neu-text)' }}>
+                  APP Secret
+                </label>
+                <input
+                  className="neu-input w-full"
+                  placeholder="APPSEC3123klJKSADjasdk"
+                  id="appSecret"
+                  {...register('appSecret', { required: 'Required' })}></input>
+                <div className="flex flex-col">
+                  <span
+                    id="helper-text-explanation"
+                    className="text-xs mt-1"
+                    style={{ color: 'var(--neu-text-muted)' }}>
+                    API Key you received after configuring Service Principal
+                  </span>
+                  {errors.appSecret && (
+                    <span className="text-red-500 text-sm">{errors.appSecret.message}</span>
+                  )}
+                </div>
               </div>
               <ButtonForms
                 type="submit"

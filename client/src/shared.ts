@@ -1,4 +1,4 @@
-import { APP_TYPE_CUSTOM_IVR, APP_TYPE_DIALER, APP_TYPE_OUTBOUND_CAMPAIGN } from './constants';
+import { APP_TYPE_CUSTOM_IVR, APP_TYPE_DIALER, APP_TYPE_OUTBOUND_CAMPAIGN, APP_TYPE_ALFA_AI } from './constants';
 import { AppError, AppStatus, CallControlParticipantAction, ConnectFormProps } from './types';
 
 export const getStatusFunc = (appType: ConnectFormProps['appType']) => {
@@ -29,6 +29,8 @@ export function getEnumeredType(type: ConnectFormProps['appType']) {
       return '1';
     case APP_TYPE_DIALER:
       return '2';
+    case APP_TYPE_ALFA_AI:
+      return '4';
     default:
       return undefined;
   }

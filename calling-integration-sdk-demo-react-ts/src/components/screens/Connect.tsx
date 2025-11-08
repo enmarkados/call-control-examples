@@ -49,50 +49,58 @@ export const Connect: React.FC = () => {
   };
   return (
     <div className="flex w-full flex-col gap-3 items-center pt-6 px-6">
-      {serverError && <Error message={serverError} />}
-      <form
-        className="flex w-full flex-col gap-3"
-        onSubmit={handleSubmit(onSubmit)}
-      >
-        <label htmlFor="pbxBase">PBX Base URL</label>
-        <input
-          className="w-full h-[36px] rounded p-1 text-gray-500 font-medium text-sm bg-gray-100 shadow appearance-none"
-          placeholder="https://pbx.3cx.com"
-          id="pbxBase"
-          {...register("pbxBase", { required: "Required" })}
-        />
-        {errors.pbxBase && (
-          <p className="text-red-500 text-sm">{errors.pbxBase.message}</p>
-        )}
-        <label htmlFor="appId">APP ID</label>
-        <input
-          className="w-full h-[36px] rounded p-1 text-gray-500 font-medium text-sm bg-gray-100 shadow appearance-none"
-          id="appId"
-          placeholder="APP2JAdaOIWKdasG23KAL"
-          {...register("appId", { required: "Required" })}
-        />
-        {errors.appId && (
-          <p className="text-red-500 text-sm">{errors.appId.message}</p>
-        )}
-        <label htmlFor="appSecret">APP Secret</label>
-        <input
-          className="w-full h-[36px] mb-2 rounded p-1 text-gray-500 font-medium text-sm bg-gray-100 shadow appearance-none"
-          placeholder="APPSEC3123klJKSADjasdk"
-          id="appSecret"
-          {...register("appSecret", { required: "Required" })}
-        />
-        {errors.appSecret && (
-          <p className="text-red-500 text-sm">{errors.appSecret.message}</p>
-        )}
-        <div className="flex justify-center pt-5">
-          <ButtonForms
-            type="submit"
-            disabled={isSubmitting}
-            isLoading={isSubmitting}
-            label="Connect"
-          />
-        </div>
-      </form>
+      <div className="max-w-lg w-3/4 neu-card p-8">
+        {serverError && <Error message={serverError} />}
+        <form
+          className="flex w-full flex-col gap-4"
+          onSubmit={handleSubmit(onSubmit)}
+        >
+          <div className="flex flex-col gap-2">
+            <label htmlFor="pbxBase" className="font-semibold" style={{ color: 'var(--neu-text)' }}>PBX Base URL</label>
+            <input
+              className="neu-input w-full"
+              placeholder="https://pbx.3cx.com"
+              id="pbxBase"
+              {...register("pbxBase", { required: "Required" })}
+            />
+            {errors.pbxBase && (
+              <p className="text-red-500 text-sm">{errors.pbxBase.message}</p>
+            )}
+          </div>
+          <div className="flex flex-col gap-2">
+            <label htmlFor="appId" className="font-semibold" style={{ color: 'var(--neu-text)' }}>APP ID</label>
+            <input
+              className="neu-input w-full"
+              id="appId"
+              placeholder="APP2JAdaOIWKdasG23KAL"
+              {...register("appId", { required: "Required" })}
+            />
+            {errors.appId && (
+              <p className="text-red-500 text-sm">{errors.appId.message}</p>
+            )}
+          </div>
+          <div className="flex flex-col gap-2">
+            <label htmlFor="appSecret" className="font-semibold" style={{ color: 'var(--neu-text)' }}>APP Secret</label>
+            <input
+              className="neu-input w-full"
+              placeholder="APPSEC3123klJKSADjasdk"
+              id="appSecret"
+              {...register("appSecret", { required: "Required" })}
+            />
+            {errors.appSecret && (
+              <p className="text-red-500 text-sm">{errors.appSecret.message}</p>
+            )}
+          </div>
+          <div className="flex justify-center pt-5">
+            <ButtonForms
+              type="submit"
+              disabled={isSubmitting}
+              isLoading={isSubmitting}
+              label="Connect"
+            />
+          </div>
+        </form>
+      </div>
     </div>
   );
 };
